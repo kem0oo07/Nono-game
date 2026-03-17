@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>100+ Reason Why I Love You ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff0f5;
+        }
+
+        /* الخلفية الرئيسية */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffd9e6;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        /* طبقة البلور */
+        .blur-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(3px);
+            background-color: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+        }
+
+        /* القلوب الحمرا القوية - أحمر غامق زي الإيموجي */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #cc0000;
+            opacity: 0.4;
+            animation: float 6s infinite ease-in-out;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .heart:nth-child(1) { top: 5%; left: 10%; animation-duration: 7s; }
+        .heart:nth-child(2) { top: 15%; left: 80%; animation-duration: 8s; }
+        .heart:nth-child(3) { top: 30%; left: 20%; animation-duration: 6.5s; }
+        .heart:nth-child(4) { top: 45%; left: 70%; animation-duration: 9s; }
+        .heart:nth-child(5) { top: 60%; left: 40%; animation-duration: 7.5s; }
+        .heart:nth-child(6) { top: 75%; left: 85%; animation-duration: 8.5s; }
+        .heart:nth-child(7) { top: 85%; left: 15%; animation-duration: 6s; }
+        .heart:nth-child(8) { top: 20%; left: 45%; animation-duration: 7.2s; }
+        .heart:nth-child(9) { top: 50%; left: 90%; animation-duration: 8.2s; }
+        .heart:nth-child(10) { top: 70%; left: 5%; animation-duration: 7.8s; }
+        .heart:nth-child(11) { top: 35%; left: 55%; animation-duration: 6.3s; }
+        .heart:nth-child(12) { top: 90%; left: 60%; animation-duration: 8.7s; }
+        .heart:nth-child(13) { top: 10%; left: 30%; animation-duration: 7.1s; }
+        .heart:nth-child(14) { top: 80%; left: 75%; animation-duration: 6.9s; }
+        .heart:nth-child(15) { top: 40%; left: 5%; animation-duration: 8.3s; }
+
+        /* شاشة البداية */
+        .start-screen {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #b3005e;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #ff1a4f;
+            margin-bottom: 40px;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.2);
+        }
+
+        .start-btn {
+            background: linear-gradient(145deg, #ff4d6d, #ff1a4f);
+            border: none;
+            border-radius: 60px;
+            padding: 20px 60px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #b3003b, 0 8px 20px rgba(255, 26, 79, 0.4);
+            transition: all 0.1s ease;
+            margin-top: 30px;
+            letter-spacing: 2px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .start-btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 2px 0 #b3003b, 0 5px 15px rgba(255, 26, 79, 0.4);
+        }
+
+        .main-screen {
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* مؤشر النسبة */
+        .love-meter {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            max-width: 320px;
+            align-self: center;
+            gap: 15px;
+        }
+
+        .meter-text-right {
+            font-size: 1.4rem;
+            color: #b3005e;
+            font-weight: bold;
+            order: 1;
+        }
+
+        .meter-value {
+            background: #ff4d6d;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.5);
+            border: 3px solid white;
+            flex-shrink: 0;
+            aspect-ratio: 1/1;
+            order: 2;
+        }
+
+        .reasons-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 10px auto;
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.5) inset;
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+            animation: cardAppear 0.5s ease;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes cardAppear {
+            0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .reason-number {
+            font-size: 1.2rem;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.6);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 30px;
+        }
+
+        .reason-text {
+            font-size: 1.6rem;
+            color: #b3005e;
+            line-height: 1.4;
+            font-weight: 500;
+            margin: 15px 0;
+        }
+
+        .new-reason-btn {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            border: 2px solid #ff4d6d;
+            color: #b3005e;
+            font-size: 1.2rem;
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.2);
+        }
+
+        .new-reason-btn:active {
+            transform: scale(0.95);
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .surprise-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 215, 230, 0.95);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .surprise-content {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 50px;
+            text-align: center;
+            max-width: 350px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 50px rgba(255, 77, 109, 0.3);
+            animation: popUp 0.5s ease;
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .surprise-content h2 {
+            font-size: 3rem;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        .surprise-content p {
+            font-size: 1.4rem;
+            color: #b3005e;
+            margin: 20px 0;
+            line-height: 1.6;
+            text-align: right;
+            white-space: pre-line;
+        }
+
+        .close-surprise {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="background">
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+    </div>
+    <div class="blur-layer"></div>
+
+    <div id="startScreen" class="start-screen">
+        <h1>Specially For NoNo ❤️❤️</h1>
+        <div class="subtitle">100+ Reason Why I Love You</div>
+        <button class="start-btn" onclick="startGame()">START</button>
+    </div>
+
+    <div id="mainScreen" class="main-screen">
+        <div class="love-meter">
+            <div class="meter-text-right">بحبك قد إيه</div>
+            <div class="meter-value" id="lovePercent">0%</div>
+        </div>
+
+        <div class="reasons-container" id="reasonsContainer"></div>
+        <button class="new-reason-btn" onclick="getNewReason()" id="newReasonBtn">💕 سبب جديد 💕</button>
+    </div>
+
+    <div id="surpriseMessage" class="surprise-message">
+        <div class="surprise-content">
+            <h2>101</h2>
+            <p id="reason101"></p>
+            <div style="font-size: 2rem; color: #ff4d6d; margin: 10px 0;">❤️❤️❤️❤️❤️❤️</div>
+            <button class="close-surprise" onclick="closeSurprise()">بحبك ❤️❤️❤️</button>
+        </div>
+    </div>
+
+    <script>
+        const reasons = [
+            "ضحكتك",
+            "عيونك",
+            "صوتك",
+            "برأتك",
+            "خفة دمك",
+            "طيبتك",
+            "حنيتك",
+            "علاقتك مع صحابك",
+            "عصبيتك",
+            "لون عنيكي",
+            "شعرك الكيرلي",
+            "روحك الحلوه",
+            "قلبك الطيب",
+            "حبك للحيوانات",
+            "نظرتك ليا",
+            "طولك",
+            "اهتمامك",
+            "صراحتك",
+            "حبك ليا",
+            "نكشك ليا",
+            "هزارنا سوا",
+            "ذوقك في الاكل",
+            "ذوقك في الافلام",
+            "ستايلك",
+            "رغيك معايا",
+            "اكلك",
+            "شجاعتك",
+            "شخصيتك",
+            "وسامتك",
+            "ايدك",
+            "اسئلتك الغبيه",
+            "حضنك",
+            "لمستك",
+            "وجودك جمبي",
+            "صبرك عليا",
+            "ثقتك فيا",
+            "انتباهك ليا في اهتماماتي",
+            "آرائك",
+            "تفاهتك",
+            "رخامتك",
+            "كل كلمة بحبك طلعت منك",
+            "كلامنا العميق",
+            "و كلامنا التافه الي ملوش اي معني 😂",
+            "السمبوسه بتاعتك",
+            "لطافتك",
+            "اختلافنا سوا",
+            "تفاصيلك الصغنونه",
+            "لما تضايقني",
+            "و انتي بتاكلي",
+            "الدفا بتاعك",
+            "ضوافرك الي بتعورني 😂😂❤️",
+            "دماغك علي كتفي",
+            "ريحتك",
+            "عطفك علي كل الي حواليكي",
+            "خوفك عليا",
+            "سرحانك فيا",
+            "خليتني احب حاجات فيا مكنتش اعرف انها موجوده",
+            "كل مره افتكرتيني بهديه او كلمه حلوه",
+            "رسالة ال goodmorning و تصبح علي خير منك",
+            "ازاي كنتي معايا في افضل و اسوء ايامي",
+            "خفة دمك الرخمه",
+            "انك صديقتي المفضله",
+            "ذكرياتنا سوا",
+            "اعتذاراتك",
+            "راسك علي كتفي",
+            "ال voice notes بتاعتك",
+            "وصفات اكلك",
+            "تقييمك للأكل",
+            "مناقشات الافلام سوا",
+            "النميمه بتاعتنا عن احمد تامر 😂😂😂",
+            "خدودك 😘",
+            "تفهمك ليا",
+            "ثقتك في نفسك",
+            "شطارتك في الحاجات الي بتحبيها",
+            "طاقتك",
+            "حس المغامره بتاعك",
+            "تقديرك ليا",
+            "تهورك",
+            "لما بتؤمني بيا لما مبقدرش اعمل ده لنفسي",
+            "تقبلك ليا بكل عيوبي و حاجاتي الايجابيه",
+            "تفهمك ليا في اكتر وقت بقول كلام اهبل عشان عرافاني",
+            "طريقة في الكلام معايا بتحمس",
+            "شفايفك",
+            "مسكة ايدينا سوا",
+            "خروجتنا المتأخره المجنونه",
+            "جرينا في الشارع و وراكي بالسكوتر",
+            "حسك في الاكل",
+            "مشاعرك ناحيتي",
+            "حبك للناس التانيه و نقاوة قلبك",
+            "الطفله الي جواكي",
+            "الدفي الي بحسه جمبك",
+            "اكلنا سوا",
+            "مشينا سوا في الشوارع",
+            "شعور بالأمان غريب بحسه معاكي",
+            "دايمآ بتحسسيني اني مميز",
+            "بتفتكري تفاصيلي الصغيره",
+            "نقاشتنا عن اطلالات الفنانين 😂😂😂❤️",
+            "بتهديني لما ابقي متوتر او تعبان",
+            "يتديني امل في نفسي",
+            "ردودك عليا و ستيكراتك 😂❤️❤️"
+        ];
+
+        const reason101 = `و أخيراً و ليس آخراً .. 
+سألتيني زمان لما كنا وقفين علي كوبري الجلاء كذا مره انت ليه حبتني و قولتلك عندي اسبابي و مرضتش اقولك ساعتها عشان اللحظه ديه بالذات 
+انا كتبت 100 سبب انا ليه بحبك و والله والله والله لسه في اسباب تانيه كتير انا ليه بحبك تبينلك انا بحبك قد ايه يمكن يبانوا اكتر مع الايام و تعرفيهم و يمكن يزيدوا و يبقوا 200 و 2000 كمان 
+الحاجه الوحيده الي اعرفها اني بحبك جدآ جدآ و نفسي ابقي جمبك طول عمري لاني مقدرش استغنى عنك 
+ي نور بقيتي روحي و قلبي و كل حاجه حلوه في حياتي ليكي فيها جزء 
+ربنا يخليكي ليا ي روح قلبي و متبعديش عني ولا لحظه ولا ثانيه واحده`;
+
+        let usedReasons = [];
+        let lovePercent = 0;
+
+        function startGame() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('mainScreen').style.display = 'flex';
+            usedReasons = [];
+            lovePercent = 0;
+            updateLoveMeter();
+            getNewReason();
+        }
+
+        function getNewReason() {
+            if (usedReasons.length >= reasons.length) {
+                showSurprise();
+                return;
+            }
+
+            let availableReasons = reasons.filter((_, index) => !usedReasons.includes(index));
+            let randomIndex = Math.floor(Math.random() * availableReasons.length);
+            let reasonIndex = reasons.indexOf(availableReasons[randomIndex]);
+            
+            usedReasons.push(reasonIndex);
+            
+            lovePercent = Math.round((usedReasons.length / reasons.length) * 100);
+            updateLoveMeter();
+            
+            displayReason(reasonIndex);
+        }
+
+        function displayReason(index) {
+            const container = document.getElementById('reasonsContainer');
+            const reasonNumber = index + 1;
+            const reasonText = reasons[index];
+            
+            container.innerHTML = `
+                <div class="reason-card">
+                    <div class="reason-number">السبب رقم ${reasonNumber}</div>
+                    <div class="reason-text">${reasonText}</div>
+                </div>
+            `;
+        }
+
+        function updateLoveMeter() {
+            document.getElementById('lovePercent').textContent = lovePercent + '%';
+            
+            const meter = document.querySelector('.meter-value');
+            if (lovePercent < 30) {
+                meter.style.background = '#ffb3c6';
+            } else if (lovePercent < 70) {
+                meter.style.background = '#ff8aa1';
+            } else {
+                meter.style.background = '#ff4d6d';
+            }
+        }
+
+        function showSurprise() {
+            const surprise = document.getElementById('surpriseMessage');
+            const reason101Div = document.getElementById('reason101');
+            
+            reason101Div.innerHTML = reason101.replace(/\n/g, '<br>');
+            
+            surprise.style.display = 'flex';
+            
+            document.getElementById('newReasonBtn').disabled = true;
+            document.getElementById('newReasonBtn').style.opacity = '0.5';
+        }
+
+        function closeSurprise() {
+            document.getElementById('surpriseMessage').style.display = 'none';
+        }
+
+        function addMoreHearts() {
+            const background = document.querySelector('.background');
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '❤️';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+                background.appendChild(heart);
+            }
+        }
+
+        window.onload = function() {
+            addMoreHearts();
+        };
+    </script>
+</body>
+</html>
